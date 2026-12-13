@@ -1,0 +1,43 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Dataset
+*.csv
+*.parquet
+*.zip
+*.rar
+
+# Model and serialized data
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.joblib
+*.npz
+
+# Experiment results
+*_results*/
+*_result*/
+results/
+runs/
+logs/
+wandb/
+tensorboard/
+
+# Reports and generated presentations
+Report_updated.pptx
+
+# IDE
+.vscode/
+.idea/
+
+# Environment and OS
+.env
+.DS_Store
+Thumbs.db
