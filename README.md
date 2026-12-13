@@ -1,176 +1,179 @@
 
+# Rare Network Attack Detection with Imbalanced Learning
 
-\# Project 1 - Rare Attack Detection on NF-UNSW-NB15
+A comparative study of class imbalance handling strategies for rare network attack detection using the NF-UNSW-NB15 dataset.
 
+## 1. Project Overview
 
+This project investigates the impact of different class imbalance handling strategies on binary network attack detection.
 
-\## 1. Overview
+The main objective is to compare classification performance under an imbalanced dataset, where benign traffic significantly outnumbers attack traffic.
 
+The project also applies SHAP (SHapley Additive exPlanations) to interpret model predictions and identify influential features.
 
+## 2. Dataset
 
-This project compares different strategies for handling class imbalance in rare network attack detection using the NF-UNSW-NB15 dataset.
+**Dataset:** NF-UNSW-NB15
 
+**Task:** Binary classification
 
+| Class | Label | Samples | Percentage |
+|---|---:|---:|---:|
+| Benign | 0 | 1,531,166 | 95.4963% |
+| Attack | 1 | 72,212 | 4.5037% |
+| Total | | 1,603,378 | 100% |
 
-The main objective is to evaluate how different imbalance-handling methods affect binary classification performance.
+The dataset was cleaned and deduplicated before model training.
 
+### Input Features
 
+The experiments use 10 numerical features:
 
-\## 2. Dataset
+- L4_SRC_PORT
+- L4_DST_PORT
+- PROTOCOL
+- L7_PROTO
+- IN_BYTES
+- OUT_BYTES
+- IN_PKTS
+- OUT_PKTS
+- TCP_FLAGS
+- FLOW_DURATION_MILLISECONDS
 
+IP address fields and target-related columns are excluded from model inputs.
 
+### Data Splitting
 
-\- Dataset: NF-UNSW-NB15
+The dataset is divided using stratified sampling:
 
-\- Task: Binary classification
+- Training: 70%
+- Validation: 15%
+- Testing: 15%
 
-\- Classes:
+The split is stratified by the binary target label.
 
-&#x20; - 0: Benign
+StandardScaler is fitted on the training set only. Resampling methods are applied only to the training data.
 
-&#x20; - 1: Attack
+**Note:** The original dataset is not included in this repository.
 
-\- Train/Validation/Test split: 70% / 15% / 15%
+## 3. Imbalance Handling Strategies
 
-\- Stratified splitting based on Label.
+Six experimental configurations are compared:
 
+1. **Baseline BCE** – Binary Cross-Entropy without class reweighting.
+2. **Class Weight** – Weighted loss to account for class imbalance.
+3. **Under-sampling** – Reduces the number of majority-class samples.
+4. **Over-sampling** – Increases the representation of minority-class samples.
+5. **Focal Loss** – Focuses training on difficult classification examples.
+6. **Cost-Sensitive Learning** – Uses asymmetric misclassification costs.
 
+## 4. Evaluation Metrics
 
-The dataset is not included in this repository.
+The models are evaluated using:
 
+- Precision
+- Recall
+- F1-score
+- Average Precision (AP / PR-AUC)
+- ROC-AUC
+- Confusion Matrix
 
+Average Precision is particularly important because the dataset is highly imbalanced.
 
-\## 3. Methods
+Model checkpoints are selected using validation Average Precision. The classification threshold is selected on the validation set and then kept fixed for test evaluation.
 
+## 5. Explainability
 
+SHAP is used to analyze model predictions and feature contributions.
 
-The following methods are compared:
+The explainability experiments aim to:
 
+- Identify influential input features.
+- Compare feature importance across imbalance handling strategies.
+- Improve the interpretability of network attack detection models.
 
-
-1\. Baseline Logistic Regression
-
-2\. Class Weight
-
-3\. Under-sampling
-
-4\. Over-sampling
-
-5\. Focal Loss
-
-6\. Cost-Sensitive Learning
-
-
-
-\## 4. Evaluation
-
-
-
-Metrics:
-
-
-
-\- Precision
-
-\- Recall
-
-\- F1-score
-
-\- Average Precision (AP / PR-AUC)
-
-\- ROC-AUC
-
-
-
-SHAP is used for model explainability.
-
-
-
-\## 5. Repository Structure
-
-
+## 6. Repository Structure
 
 ```text
-
-Project-1/
-
+Project1-NF-UNSW-NB15-V1/
 ├── .gitignore
-
 ├── README.md
-
 ├── requirements.txt
-
-├── analyze\_conflicting\_labels.py
-
-├── analyze\_labels.py
-
-├── analyze\_numeric\_features.py
-
-├── baseline\_classweight\_pytorch.py
-
-├── check\_cleaned\_data.py
-
-├── check\_data\_quality.py
-
-├── check\_duplicates.py
-
-├── check\_label\_conflicts.py
-
-├── cost\_sensitive\_experiment.py
-
-├── duplicate\_removal.py
-
-├── evaluate\_test.py
-
-├── focal\_loss\_experiment.py
-
-├── inspect\_data.py
-
-├── resampling\_experiment.py
-
-├── resampling\_pytorch.py
-
-├── shap\_all\_models.py
-
-└── shap\_oversampling.py
-
+│
+├── analyze_conflicting_labels.py
+├── analyze_labels.py
+├── analyze_numeric_features.py
+├── baseline_classweight_pytorch.py
+├── check_cleaned_data.py
+├── check_data_quality.py
+├── check_duplicates.py
+├── check_label_conflicts.py
+├── cost_sensitive_experiment.py
+├── duplicate_removal.py
+├── evaluate_test.py
+├── focal_loss_experiment.py
+├── inspect_data.py
+├── resampling_experiment.py
+├── resampling_pytorch.py
+├── shap_all_models.py
+└── shap_oversampling.py
 ```
 
+## 7. Installation
 
+Python 3.10 or later is recommended.
 
-\## 6. Installation
-
-
+Install dependencies:
 
 ```bash
-
 pip install -r requirements.txt
-
 ```
 
+## 8. Running Experiments
 
+1. Obtain the NF-UNSW-NB15 dataset separately.
+2. Place the cleaned dataset in the expected location.
+3. Check the dataset paths and experiment configurations in each script.
+4. Run the preprocessing scripts if necessary.
+5. Run the model training and evaluation scripts.
+6. Run SHAP analysis after model training.
 
-\## 7. Usage
+Example:
 
+```bash
+python analyze_labels.py
+python baseline_classweight_pytorch.py
+python focal_loss_experiment.py
+python resampling_pytorch.py
+python cost_sensitive_experiment.py
+python evaluate_test.py
+python shap_all_models.py
+```
 
+The commands above are examples. Check each script's configuration and dependencies before execution.
 
-Place the NF-UNSW-NB15 dataset in the project directory, then run the corresponding Python scripts.
+## 9. Reproducibility
 
+For fair comparison:
 
+- Use the same train/validation/test split.
+- Fit preprocessing transformations on training data only.
+- Apply resampling only to training data.
+- Select checkpoints using validation performance.
+- Select classification thresholds using validation data.
+- Evaluate all final models on the same held-out test set.
 
-Check the dataset path and experiment configuration before execution.
+## 10. Limitations
 
+- The dataset is imbalanced, and minority attack categories have different sample sizes.
+- Binary classification may hide differences between individual attack categories.
+- Results may depend on threshold selection and model configuration.
+- Dataset files and large experiment artifacts are excluded from this repository.
 
+## 11. Authors
 
-\## 8. Notes
+Project 1 – Network Attack Detection Research
 
+## 12. License
 
-
-\- Dataset files are excluded from Git.
-
-\- Model checkpoints and experiment outputs are excluded.
-
-\- Results should be reproduced using the scripts and configuration.
-
-
-
+No license has been specified yet.
