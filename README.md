@@ -107,36 +107,36 @@ The explainability scripts generate SHAP values, summary plots, bar plots, and f
 
 ```text
 Project1-NF-UNSW-NB15-V1/
-â”œâ”€â”€ .github/
-â”œâ”€â”€ artifacts/
-â”‚   â””â”€â”€ models/
-â”œâ”€â”€ data/
-â”‚   â”œâ”€â”€ raw/
-â”‚   â””â”€â”€ processed/
-â”œâ”€â”€ docs/
-â”œâ”€â”€ evaluation/
-â”‚   â””â”€â”€ evaluate_test.py
-â”œâ”€â”€ experiments/
-â”‚   â”œâ”€â”€ baseline/
-â”‚   â”‚   â””â”€â”€ baseline_classweight_pytorch.py
-â”‚   â”œâ”€â”€ class_weight/
-â”‚   â”œâ”€â”€ cost_sensitive/
-â”‚   â”‚   â””â”€â”€ cost_sensitive_experiment.py
-â”‚   â”œâ”€â”€ focal_loss/
-â”‚   â”‚   â””â”€â”€ focal_loss_experiment.py
-â”‚   â””â”€â”€ resampling/
-â”‚       â””â”€â”€ resampling_pytorch.py
-â”œâ”€â”€ explainability/
-â”‚   â”œâ”€â”€ shap_all_models.py
-â”‚   â””â”€â”€ shap_oversampling.py
-â”œâ”€â”€ results/
-â”œâ”€â”€ src/
-â”‚   â”œâ”€â”€ data_analysis/
-â”‚   â”œâ”€â”€ data_validation/
-â”‚   â””â”€â”€ preprocessing/
-â”œâ”€â”€ project_config.py
-â”œâ”€â”€ README.md
-â””â”€â”€ requirements.txt
+|-- .github/
+|-- artifacts/
+|   `-- models/
+|-- data/
+|   |-- raw/
+|   `-- processed/
+|-- docs/
+|-- evaluation/
+|   `-- evaluate_test.py
+|-- experiments/
+|   |-- baseline/
+|   |   `-- baseline_classweight_pytorch.py
+|   |-- class_weight/
+|   |-- cost_sensitive/
+|   |   `-- cost_sensitive_experiment.py
+|   |-- focal_loss/
+|   |   `-- focal_loss_experiment.py
+|   `-- resampling/
+|       `-- resampling_pytorch.py
+|-- explainability/
+|   |-- shap_all_models.py
+|   `-- shap_oversampling.py
+|-- results/
+|-- src/
+|   |-- data_analysis/
+|   |-- data_validation/
+|   `-- preprocessing/
+|-- project_config.py
+|-- README.md
+`-- requirements.txt
 ```
 
 ## 8. Installation
@@ -250,7 +250,7 @@ For fair comparison:
 
 ## 13. Authors
 
-Project 1 â€“ Network Attack Detection Research
+Project 1 - Network Attack Detection Research
 
 ## 14. License
 
