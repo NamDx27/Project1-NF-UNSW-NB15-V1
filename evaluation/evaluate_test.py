@@ -1,28 +1,31 @@
 from pathlib import Path
+import sys
+
+PROJECT_ROOT = next(
+    (parent for parent in Path(__file__).resolve().parents if (parent / "project_config.py").is_file()),
+    Path(__file__).resolve().parent,
+)
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from pathlib import Path
 import json
 import numpy as np
 import pandas as pd
 import torch
 import torch.nn as nn
 import joblib
-
+from project_config import ROOT_DIR, PROCESSED_DATA_PATH, SPLIT_PATH
 from sklearn.metrics import (
     precision_score, recall_score, f1_score,
     average_precision_score, roc_auc_score,
     confusion_matrix, classification_report
 )
 
-BASE = Path(__file__).resolve().parent
-DATA_PATH = BASE / "NF-UNSW-NB15_deduplicated.csv"
+BASE = ROOT_DIR
+DATA_PATH = PROCESSED_DATA_PATH
 
-# Keep the same fixed split used by the training scripts.
-SPLIT_CANDIDATES = [
-    BASE / "split_indices.npz",
-    BASE / "class_weight_results" / "split_indices.npz",
-]
-SPLIT_PATH = next((p for p in SPLIT_CANDIDATES if p.exists()), None)
-
-OUTPUT_DIR = BASE / "test_evaluation_results"
+OUTPUT_DIR = BASE / "results" / "test_evaluation"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 BATCH_SIZE = 32768
@@ -50,44 +53,44 @@ THRESHOLDS = {
 MODEL_CONFIGS = [
     {
         "name": "Baseline BCE",
-        "checkpoint": BASE / "baseline_classweight_pytorch_results" / "baseline_pytorch_model.pth",
+        "checkpoint": BASE / "results" / "baseline_classweight" / "baseline_pytorch_model.pth",
         "scaler_type": "joblib",
-        "scaler": BASE / "baseline_classweight_pytorch_results" / "standard_scaler.joblib",
+        "scaler": BASE / "results" / "baseline_classweight" / "standard_scaler.joblib",
         "checkpoint_type": "dict",
     },
     {
         "name": "Class Weight",
-        "checkpoint": BASE / "baseline_classweight_pytorch_results" / "classweight_pytorch_model.pth",
+        "checkpoint": BASE / "results" / "baseline_classweight" / "classweight_pytorch_model.pth",
         "scaler_type": "joblib",
-        "scaler": BASE / "baseline_classweight_pytorch_results" / "standard_scaler.joblib",
+        "scaler": BASE / "results" / "baseline_classweight" / "standard_scaler.joblib",
         "checkpoint_type": "dict",
     },
     {
         "name": "Under-sampling",
-        "checkpoint": BASE / "resampling_pytorch_results" / "undersampling_pytorch_model.pth",
+        "checkpoint": BASE / "results" / "resampling" / "undersampling_pytorch_model.pth",
         "scaler_type": "torch_info",
-        "scaler": BASE / "resampling_pytorch_results" / "scaler_info.pth",
+        "scaler": BASE / "results" / "resampling" / "scaler_info.pth",
         "checkpoint_type": "dict",
     },
     {
         "name": "Over-sampling",
-        "checkpoint": BASE / "resampling_pytorch_results" / "oversampling_pytorch_model.pth",
+        "checkpoint": BASE / "results" / "resampling" / "oversampling_pytorch_model.pth",
         "scaler_type": "torch_info",
-        "scaler": BASE / "resampling_pytorch_results" / "scaler_info.pth",
+        "scaler": BASE / "results" / "resampling" / "scaler_info.pth",
         "checkpoint_type": "dict",
     },
     {
         "name": "Focal Loss",
-        "checkpoint": BASE / "focal_alpha_090_results" / "focal_loss" / "model.pth",
+        "checkpoint": BASE / "results" / "focal_alpha_090" / "focal_loss" / "model.pth",
         "scaler_type": "joblib",
-        "scaler": BASE / "focal_alpha_090_results" / "scaler.joblib",
+        "scaler": BASE / "results" / "focal_alpha_090" / "scaler.joblib",
         "checkpoint_type": "state_dict",
     },
     {
         "name": "Cost-Sensitive FN=10",
-        "checkpoint": BASE / "cost_sensitive_results" / "cs_fn_10" / "model.pth",
+        "checkpoint": BASE / "results" / "cost_sensitive" / "cs_fn_10" / "model.pth",
         "scaler_type": "joblib",
-        "scaler": BASE / "cost_sensitive_results" / "scaler.joblib",
+        "scaler": BASE / "results" / "cost_sensitive" / "scaler.joblib",
         "checkpoint_type": "state_dict",
     },
 ]

@@ -1,3 +1,13 @@
+from pathlib import Path
+import sys
+
+PROJECT_ROOT = next(
+    (parent for parent in Path(__file__).resolve().parents if (parent / "project_config.py").is_file()),
+    Path(__file__).resolve().parent,
+)
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 
 from pathlib import Path
 import numpy as np
@@ -6,17 +16,11 @@ import torch
 import shap
 import joblib
 import matplotlib.pyplot as plt
+from project_config import ROOT_DIR, PROCESSED_DATA_PATH, SPLIT_PATH
+BASE = ROOT_DIR
+DATA_PATH = PROCESSED_DATA_PATH
 
-BASE = Path(__file__).resolve().parent
-
-DATA_PATH = BASE / "NF-UNSW-NB15_deduplicated.csv"
-
-SPLIT_CANDIDATES = [
-    BASE / "split_indices.npz",
-    BASE / "class_weight_results" / "split_indices.npz"
-]
-
-OUTPUT_DIR = BASE / "shap_all_models_results"
+OUTPUT_DIR = BASE / "results" / "shap_all_models"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 FEATURES = [
@@ -34,33 +38,33 @@ FEATURES = [
 
 MODELS = {
     "Baseline_BCE": {
-        "model": "baseline_classweight_pytorch_results/baseline_pytorch_model.pth",
-        "scaler": "baseline_classweight_pytorch_results/standard_scaler.joblib",
+        "model": "results/baseline_classweight/baseline_pytorch_model.pth",
+        "scaler": "results/baseline_classweight/standard_scaler.joblib",
         "scaler_type": "joblib"
     },
     "Class_Weight": {
-        "model": "baseline_classweight_pytorch_results/classweight_pytorch_model.pth",
-        "scaler": "baseline_classweight_pytorch_results/standard_scaler.joblib",
+        "model": "results/baseline_classweight/classweight_pytorch_model.pth",
+        "scaler": "results/baseline_classweight/standard_scaler.joblib",
         "scaler_type": "joblib"
     },
     "Undersampling": {
-        "model": "resampling_pytorch_results/undersampling_pytorch_model.pth",
-        "scaler": "resampling_pytorch_results/scaler_info.pth",
+        "model": "results/resampling/undersampling_pytorch_model.pth",
+        "scaler": "results/resampling/scaler_info.pth",
         "scaler_type": "torch"
     },
     "Oversampling": {
-        "model": "resampling_pytorch_results/oversampling_pytorch_model.pth",
-        "scaler": "resampling_pytorch_results/scaler_info.pth",
+        "model": "results/resampling/oversampling_pytorch_model.pth",
+        "scaler": "results/resampling/scaler_info.pth",
         "scaler_type": "torch"
     },
     "Focal_Loss": {
-        "model": "focal_alpha_090_results/focal_loss/model.pth",
-        "scaler": "focal_alpha_090_results/scaler.joblib",
+        "model": "results/focal_alpha_090/focal_loss/model.pth",
+        "scaler": "results/focal_alpha_090/scaler.joblib",
         "scaler_type": "joblib"
     },
     "Cost_Sensitive": {
-        "model": "cost_sensitive_results/cs_fn_10/model.pth",
-        "scaler": "cost_sensitive_results/scaler.joblib",
+        "model": "results/cost_sensitive/cs_fn_10/model.pth",
+        "scaler": "results/cost_sensitive/scaler.joblib",
         "scaler_type": "joblib"
     }
 }
@@ -148,13 +152,10 @@ def find_split_key(data, candidates):
 if not DATA_PATH.exists():
     raise FileNotFoundError(DATA_PATH)
 
-split_path = next(
-    (path for path in SPLIT_CANDIDATES if path.exists()),
-    None
-)
+split_path = SPLIT_PATH
 
-if split_path is None:
-    raise FileNotFoundError("Không tìm thấy split_indices.npz")
+if not split_path.exists():
+    raise FileNotFoundError(f"Không tìm thấy split file: {split_path}")
 
 print("Đang đọc dataset...")
 

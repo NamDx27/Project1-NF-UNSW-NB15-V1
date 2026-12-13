@@ -1,11 +1,18 @@
 from pathlib import Path
-import pandas as pd
+import sys
 
-data_path = Path(
-    r"E:\2026.1\Project 1\data"
-    r"\88695f0f620eb568_MOHANAD_A4706\data"
-    r"\NF-UNSW-NB15.csv"
+PROJECT_ROOT = next(
+    (parent for parent in Path(__file__).resolve().parents if (parent / "project_config.py").is_file()),
+    Path(__file__).resolve().parent,
 )
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from pathlib import Path
+import pandas as pd
+from project_config import RAW_DATA_PATH, ROOT_DIR
+
+data_path = RAW_DATA_PATH
 
 df = pd.read_csv(data_path, low_memory=False)
 

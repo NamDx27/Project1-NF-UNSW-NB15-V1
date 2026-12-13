@@ -1,8 +1,18 @@
 from pathlib import Path
+import sys
+
+PROJECT_ROOT = next(
+    (parent for parent in Path(__file__).resolve().parents if (parent / "project_config.py").is_file()),
+    Path(__file__).resolve().parent,
+)
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from pathlib import Path
 import json
 import random
 import copy
-
+from project_config import ROOT_DIR, PROCESSED_DATA_PATH, SPLIT_PATH
 import numpy as np
 import pandas as pd
 
@@ -25,12 +35,10 @@ from sklearn.metrics import (
 # 1. CONFIGURATION
 # ----------------------------
 
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = ROOT_DIR
+DATA_PATH = PROCESSED_DATA_PATH
 
-DATA_PATH = BASE_DIR / "NF-UNSW-NB15_deduplicated.csv"
-SPLIT_PATH = BASE_DIR / "split_indices.npz"
-
-OUTPUT_DIR = BASE_DIR / "resampling_pytorch_results"
+OUTPUT_DIR = BASE_DIR / "results" / "resampling"
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 RANDOM_STATE = 42

@@ -1,3 +1,13 @@
+from pathlib import Path
+import sys
+
+PROJECT_ROOT = next(
+    (parent for parent in Path(__file__).resolve().parents if (parent / "project_config.py").is_file()),
+    Path(__file__).resolve().parent,
+)
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 
 from pathlib import Path
 import numpy as np
@@ -5,19 +15,14 @@ import pandas as pd
 import torch
 import shap
 import matplotlib.pyplot as plt
+from project_config import ROOT_DIR, PROCESSED_DATA_PATH, SPLIT_PATH
+BASE = ROOT_DIR
+DATA_PATH = PROCESSED_DATA_PATH
+MODEL_PATH = BASE / "results" / "resampling" / "oversampling_pytorch_model.pth"
+SCALER_PATH = BASE / "results" / "resampling" / "scaler_info.pth"
 
-BASE = Path(__file__).resolve().parent
 
-DATA_PATH = BASE / "NF-UNSW-NB15_deduplicated.csv"
-MODEL_PATH = BASE / "resampling_pytorch_results" / "oversampling_pytorch_model.pth"
-SCALER_PATH = BASE / "resampling_pytorch_results" / "scaler_info.pth"
-
-SPLIT_CANDIDATES = [
-    BASE / "split_indices.npz",
-    BASE / "class_weight_results" / "split_indices.npz"
-]
-
-OUTPUT_DIR = BASE / "shap_oversampling_results"
+OUTPUT_DIR = BASE / "results" / "shap_oversampling"
 OUTPUT_DIR.mkdir(exist_ok=True)
 
 FEATURES = [
@@ -48,13 +53,10 @@ for path in [DATA_PATH, MODEL_PATH, SCALER_PATH]:
     if not path.exists():
         raise FileNotFoundError(f"Không tìm thấy file: {path}")
 
-split_path = next(
-    (p for p in SPLIT_CANDIDATES if p.exists()),
-    None
-)
+split_path = SPLIT_PATH
 
-if split_path is None:
-    raise FileNotFoundError("Không tìm thấy split_indices.npz")
+if not split_path.exists():
+    raise FileNotFoundError(f"Không tìm thấy split file: {split_path}")
 
 df = pd.read_csv(DATA_PATH)
 

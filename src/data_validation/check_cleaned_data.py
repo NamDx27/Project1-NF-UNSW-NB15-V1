@@ -1,9 +1,18 @@
+from pathlib import Path
+import sys
+
+PROJECT_ROOT = next(
+    (parent for parent in Path(__file__).resolve().parents if (parent / "project_config.py").is_file()),
+    Path(__file__).resolve().parent,
+)
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 import pandas as pd
 from pathlib import Path
+from project_config import PROCESSED_DATA_PATH
 
-# File CSV nằm cùng thư mục với script
-folder = Path(__file__).resolve().parent
-file_path = folder / "NF-UNSW-NB15_deduplicated.csv"
+file_path = PROCESSED_DATA_PATH
 
 df = pd.read_csv(file_path)
 

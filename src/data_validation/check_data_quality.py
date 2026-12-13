@@ -1,30 +1,20 @@
+from pathlib import Path
+import sys
+
+PROJECT_ROOT = next(
+    (parent for parent in Path(__file__).resolve().parents if (parent / "project_config.py").is_file()),
+    Path(__file__).resolve().parent,
+)
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 
 from pathlib import Path
 import pandas as pd
 import numpy as np
+from project_config import RAW_DATA_PATH
 
-DATA_DIR = Path(
-    r"E:\2026.1\Project 1\data"
-    r"\88695f0f620eb568_MOHANAD_A4706\data"
-)
-
-# Tìm file dữ liệu, không lấy file mô tả feature
-files = [
-    p for p in DATA_DIR.iterdir()
-    if p.is_file()
-    and p.name.lower().startswith("nf-unsw-nb15")
-    and p.suffix.lower() in {".csv", ".txt"}
-]
-
-if len(files) != 1:
-    print("Số file phù hợp tìm được:", len(files))
-    for f in files:
-        print(f)
-    raise SystemExit(
-        "Hãy xác định chính xác file CSV dữ liệu trong thư mục."
-    )
-
-file_path = files[0]
+file_path = RAW_DATA_PATH
 print("Dataset:", file_path.name)
 print(f"Dung lượng: {file_path.stat().st_size / 1024**2:.2f} MB")
 

@@ -1,10 +1,19 @@
+from pathlib import Path
+import sys
+
+PROJECT_ROOT = next(
+    (parent for parent in Path(__file__).resolve().parents if (parent / "project_config.py").is_file()),
+    Path(__file__).resolve().parent,
+)
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 
 import pandas as pd
 from pathlib import Path
+from project_config import RAW_DATA_PATH
 
-file_path = Path(
-    r"E:\2026.1\Project 1\data\88695f0f620eb568_MOHANAD_A4706\data\NF-UNSW-NB15.csv"
-)
+file_path = RAW_DATA_PATH
 
 print("File tồn tại:", file_path.is_file())
 
